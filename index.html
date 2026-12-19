@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | Website URL Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">P</span> PhishGuard</a>
+    <span class="top-label">CYBER SAFETY TOOL</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> URL SECURITY ANALYSIS</div>
+      <h1>Check a link before<br><span>you click.</span></h1>
+      <p class="intro">Review a website address for common phishing indicators with a simple, educational URL checker.</p>
+
+      <form method="POST" class="checker" autocomplete="off">
+        <label for="url">Website URL</label>
+        <div class="input-row">
+          <input id="url" name="url" type="text" placeholder="https://example.com" value="{{ submitted_url }}" maxlength="2048" required>
+          <button type="submit">Analyze URL <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="hint">Tip: Paste the complete link. Do not enter passwords or personal information.</p>
+      </form>
+
+      {% if error %}
+      <div class="error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if result %}
+      <section class="result-card {{ result.category }}">
+        <div class="result-head">
+          <div>
+            <div class="result-kicker">ANALYSIS RESULT</div>
+            <h2>{{ result.risk }}</h2>
+            <p class="domain">{{ result.hostname }}</p>
+          </div>
+          <div class="score"><strong>{{ result.score }}</strong><span>/ 100</span><small>indicator score</small></div>
+        </div>
+        <p class="summary">{{ result.summary }}</p>
+        <h3>What we found</h3>
+        <ul class="findings">
+          {% for item in result.findings %}
+          <li><span class="finding-icon">{% if item.points %}!{% else %}✓{% endif %}</span>
+            <div><strong>{{ item.title }}</strong><p>{{ item.detail }}</p></div>
+            <span class="points">+{{ item.points }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </section>
+
+    <section class="info-grid">
+      <article><div class="info-icon">01</div><h3>Paste a link</h3><p>Enter the website address you want to review.</p></article>
+      <article><div class="info-icon">02</div><h3>Analyze indicators</h3><p>The app checks the URL for common warning patterns.</p></article>
+      <article><div class="info-icon">03</div><h3>Review the result</h3><p>Use the findings to decide whether more verification is needed.</p></article>
+    </section>
+
+    <aside class="notice"><strong>Important limitation</strong><p>This is an educational, rule-based checker—not an antivirus or reputation service. A low score does not certify a website as safe. Do not enter sensitive information on a site unless you independently trust it.</p></aside>
+  </main>
+  <footer>PhishGuard · Student Cyber Security Capstone Project</footer>
+</body>
+</html>
