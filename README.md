@@ -83,4 +83,4 @@ git branch -M main
 git remote add origin https://github.com/JYOTI/phishguard-phishing-detector.git
 git push -u origin main
 ```
-Replace `JYOTI` with your GitHub username. Do not upload virtual environments, passwords, API keys, or private information.
+
