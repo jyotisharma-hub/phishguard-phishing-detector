@@ -80,7 +80,7 @@ git init
 git add .
 git commit -m "Initial PhishGuard project"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/phishguard-phishing-detector.git
+git remote add origin https://github.com/JYOTI/phishguard-phishing-detector.git
 git push -u origin main
 ```
-Replace `YOUR-USERNAME` with your GitHub username. Do not upload virtual environments, passwords, API keys, or private information.
+Replace `JYOTI` with your GitHub username. Do not upload virtual environments, passwords, API keys, or private information.
